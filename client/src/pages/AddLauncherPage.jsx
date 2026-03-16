@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react'
 import NavigationBar from '../comps/NavigationBar'
+import axios from 'axios'
 
 export default function AddLauncherPage() {
     const [launchers, setLaunchers] = useState([""])
@@ -22,9 +24,7 @@ export default function AddLauncherPage() {
     return (
         <div>
             <NavigationBar />
-            <h1>
-
-            </h1>
+            <h1>add launcher</h1>
         </div>
     )
 }
