@@ -24,13 +24,25 @@ export async function getLauncherByIdController(req, res) {
 }
 
 export async function addLauncherController(req, res) {
-    const {name, rocketType, latitude, longitude, city} = req.body
-    const addLauncher = await addLauncherService({name, rocketType, latitude: Number(latitude), longitude: Number(longitude), city})
-    res.send({"added launcher": addLauncher})
+    try {
+        const { name, rocketType, latitude, longitude, city } = req.body
+        const addLauncher = await addLauncherService({ name, rocketType, latitude: Number(latitude), longitude: Number(longitude), city })
+        res.send({ "added launcher": addLauncher })
+    } catch (error) {
+        console.log(error)
+        res.status(400).send(error)
+    }
+
 }
 
 export async function deleteLauncherByIdController(req, res) {
-    const id = req.params.id
-    const deleteLauncher = await deleteLauncherByIdService(id)
-    res.send({"deleted launcher": deleteLauncher})
+    try {
+        const id = req.params.id
+        const deleteLauncher = await deleteLauncherByIdService(id)
+        res.send({ "deleted launcher": deleteLauncher })
+    } catch (error) {
+        console.log(error)
+        res.status(400).send(error)
+    }
+
 }
